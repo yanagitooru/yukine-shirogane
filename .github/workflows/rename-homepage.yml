@@ -1,0 +1,20 @@
+name: Rename homepage to index.html
+on:
+  push:
+    paths:
+      - '.github/workflows/rename-homepage.yml'
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename homepage
+        run: |
+          git mv bai-yin-xue-yin-gong-shi-homupezi.html index.html
+          git rm .github/workflows/rename-homepage.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rename homepage to index.html"
+          git push
